@@ -1,0 +1,37 @@
+{
+  "name": "dentacoredemo",
+  "version": "1.0.0",
+  "description": "DentaCore - a simple offline dental clinic dashboard demo with mock data. No login, no setup.",
+  "author": "Asad <asadaliabbasi787@gmail.com>",
+  "homepage": "https://github.com/Asad-noob69/DentaCoreDemo",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux deb AppImage --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.dentacore.demo",
+    "productName": "DentaCore",
+    "copyright": "DentaCore",
+    "files": [
+      "main.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "linux": {
+      "target": ["deb", "AppImage"],
+      "category": "Office",
+      "synopsis": "Offline dental clinic dashboard demo",
+      "description": "DentaCore is a simple offline demo with mock data. No login, no server, no internet required.",
+      "artifactName": "DentaCore-${version}-${arch}.${ext}"
+    }
+  }
+}
